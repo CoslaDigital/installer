@@ -1,0 +1,22 @@
+---
+- name: Check if sensemaker is enabled
+  debug:
+    msg: "Sensemaker setup is {{ 'enabled' if sensemaker_enabled else 'disabled' }}"
+
+- name: Setup Sensemaking Tools
+  when: sensemaker_enabled | default(false)
+  block:
+    - name: Setup Sensemaking Tools
+      shell: "{{ rvm_command }} && bin/rake sensemaker:setup"
+      args:
+        chdir: "{{ release_dir }}"
+        executable: /bin/bash
+      register: sensemaker_setup_result
+      changed_when: sensemaker_setup_result.rc == 0
+      failed_when: sensemaker_setup_result.rc != 0
+      ignore_errors: yes
+
+    - name: Display Sensemaker setup result
+      debug:
+        var: sensemaker_setup_result.stdout_lines
+      when: sensemaker_setup_result.stdout_lines is defined

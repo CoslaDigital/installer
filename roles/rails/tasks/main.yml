@@ -108,3 +108,6 @@
   args:
     chdir: "{{ release_dir }}"
     executable: /bin/bash
+
+# Include sensemaker tasks
+- include_tasks: sensemaker.yml
