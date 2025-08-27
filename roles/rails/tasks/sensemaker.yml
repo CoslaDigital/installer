@@ -7,7 +7,7 @@
   when: sensemaker_enabled | default(false)
   block:
     - name: Setup Sensemaking Tools
-      shell: "{{ rvm_command }} && bin/rake sensemaker:setup"
+      shell: "{{ fnm_command }} && {{ rvm_command }} && fnm exec bin/rake sensemaker:setup RAILS_ENV={{ env }}"
       args:
         chdir: "{{ release_dir }}"
         executable: /bin/bash
